@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Kader Aynası | Tarot & Fal</title>
+<title>Kader Aynası | Tarot & Kahin Robot</title>
 <style>
 :root{--bg:#090512;--card:#180f2b;--gold:#d4af37;--gold2:#f6df8c;--txt:#f3effa;--mut:#b5a8cc;--bd:rgba(212,175,55,.35)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -13,9 +13,9 @@ header{display:flex;justify-content:space-between;align-items:center;padding:14p
 .sbtn{background:linear-gradient(135deg,#c59d28,#f2d574);color:#160c26;border:0;padding:8px 14px;border-radius:99px;font-weight:700;font-size:.82rem;cursor:pointer}
 .sbtn.pro{background:linear-gradient(135deg,#1b8a5a,#42d392);color:#062115}
 main{max-width:760px;margin:0 auto;padding:16px}
-.hero{text-align:center;margin-bottom:18px}
-.hero h1{color:var(--gold2);font-size:1.5rem;margin-bottom:6px}
-.hero p{color:var(--mut);font-size:.9rem}
+.hero{text-align:center;margin-bottom:16px}
+.hero h1{color:var(--gold2);font-size:1.45rem;margin-bottom:6px}
+.hero p{color:var(--mut);font-size:.88rem}
 .tabs{display:flex;gap:8px;background:rgba(255,255,255,.05);padding:5px;border-radius:12px;margin-bottom:16px}
 .tab{flex:1;padding:11px;border:0;border-radius:9px;background:transparent;color:var(--mut);font-weight:700;cursor:pointer}
 .tab.active{background:#2d1655;color:var(--gold2);border:1px solid var(--bd)}
@@ -25,17 +25,24 @@ main{max-width:760px;margin:0 auto;padding:16px}
 label{display:block;font-size:.82rem;color:var(--gold2);margin-bottom:5px;font-weight:600}
 input,select,textarea{width:100%;background:#0b0616;border:1px solid var(--bd);color:var(--txt);padding:10px;border-radius:9px;font-size:.92rem}
 .hint{text-align:center;font-size:.85rem;color:var(--mut);margin:12px 0}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:460px;margin:0 auto 16px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:460px;margin:0 auto 14px}
 .card{aspect-ratio:2/3;background:linear-gradient(145deg,#2a1452,#130826);border:1.5px solid var(--gold);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px;cursor:pointer;transition:.25s}
 .card.open{background:linear-gradient(160deg,#1b0f36,#0d071a);box-shadow:0 0 14px rgba(212,175,55,.4)}
-.sym{font-size:1.8rem}.nm{font-size:.8rem;color:var(--gold2);font-weight:700;margin-top:4px}.pos{font-size:.66rem;color:#c8b8e6;margin-top:4px}
+.sym{font-size:1.75rem}.nm{font-size:.78rem;color:var(--gold2);font-weight:700;margin-top:4px}.pos{font-size:.65rem;color:#c8b8e6;margin-top:3px}
 .btn{width:100%;padding:12px;border:0;border-radius:10px;background:linear-gradient(135deg,#c59d28,#f4d878);color:#160c26;font-weight:700;font-size:.95rem;cursor:pointer;margin-top:8px}
 .btn2{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:transparent;color:var(--gold2);font-weight:600;cursor:pointer;margin-top:8px}
 .res{display:none;margin-top:16px;padding:15px;border-radius:12px;background:#0c0718;border:1px solid var(--bd)}
 .res h3{color:var(--gold2);margin-bottom:8px;font-size:1.05rem}
-.res h4{color:var(--gold);margin:10px 0 4px;font-size:.92rem}
-.res p{font-size:.9rem;line-height:1.5;margin-bottom:6px}
-.upsell{margin-top:12px;padding:12px;border:1px dashed var(--gold);border-radius:10px;text-align:center}
+.res h4{color:var(--gold);margin:12px 0 4px;font-size:.92rem}
+.res p{font-size:.9rem;line-height:1.55;margin-bottom:6px;color:#eae2f7}
+.upsell{margin-top:14px;padding:14px;border:1px dashed var(--gold);border-radius:10px;text-align:center;background:rgba(212,175,55,.08)}
+.chat-box{background:#0b0616;border:1px solid var(--bd);border-radius:12px;padding:12px;max-height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.msg{padding:10px 13px;border-radius:12px;font-size:.9rem;line-height:1.45;max-width:90%}
+.bot{background:#231340;border:1px solid rgba(212,175,55,.25);align-self:flex-start}
+.usr{background:#d4af37;color:#160c26;font-weight:600;align-self:flex-end}
+.chat-in{display:flex;gap:8px}
+.chat-in input{flex:1}
+.chat-in button{width:auto;padding:0 18px;margin:0}
 .modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:16px;z-index:99}
 .modal-bg.open{display:flex}
 .modal{width:100%;max-width:390px;background:#170e2b;border:1px solid var(--gold);border-radius:16px;padding:20px;position:relative}
@@ -52,11 +59,11 @@ input,select,textarea{width:100%;background:#0b0616;border:1px solid var(--bd);c
 <main>
   <div class="hero">
     <h1>Kartların Fısıltısını Duy</h1>
-    <p>Ücretsiz açılımla enerjini gör, PRO ile kişiye özel gelecek analizini aç.</p>
+    <p>Ücretsiz açılımla geleceğindeki ilk işaretleri gör; PRO Kahin Robot ile tüm hayatına özel derin analiz al.</p>
   </div>
   <div class="tabs">
-    <button class="tab active" id="tFree" onclick="tab('free')">🔮 Ücretsiz</button>
-    <button class="tab" id="tPro" onclick="tab('pro')">👑 PRO Analiz</button>
+    <button class="tab active" id="tFree" onclick="tab('free')">🔮 Ücretsiz Açılım</button>
+    <button class="tab" id="tPro" onclick="tab('pro')">🤖 PRO Kahin Robot</button>
   </div>
   <section class="panel active" id="pFree">
     <div class="grid">
@@ -65,40 +72,37 @@ input,select,textarea{width:100%;background:#0b0616;border:1px solid var(--bd);c
     </div>
     <div class="hint" id="fHint">3 kart seç (0 / 3)</div>
     <div class="cards" id="fGrid"></div>
-    <button class="btn" onclick="runFree()">Ücretsiz Yorumumu Gör</button>
-    <button class="btn2" onclick="init('free')">Kartları Karıştır</button>
+    <button class="btn" onclick="runFree()">Detaylı Ücretsiz Yorumumu Gör</button>
+    <button class="btn2" onclick="initFree()">Kartları Karıştır</button>
     <div class="res" id="fRes"></div>
   </section>
   <section class="panel" id="pPro">
-    <div id="proLock" style="text-align:center;padding:20px 8px">
-      <div style="font-size:2.4rem">🔒</div>
-      <h3 style="color:var(--gold2);margin:8px 0">Kişiye Özel Derin Analiz</h3>
-      <p style="color:var(--mut);font-size:.9rem;margin-bottom:14px">Hayatına dair sorularla tamamen sana özel gelecek yorumu.</p>
+    <div id="proLock" style="text-align:center;padding:24px 10px">
+      <div style="font-size:2.6rem">🤖🔒</div>
+      <h3 style="color:var(--gold2);margin:8px 0">Kişiye Özel Kahin Robot</h3>
+      <p style="color:var(--mut);font-size:.9rem;margin-bottom:14px">Bu robot seninle birebir sohbet ederek hayatındaki tüm detayları sorar, 3 özel Tarot kartınla birleştirip önümüzdeki aylarda başına gelecekleri kapsamlı şekilde tahmin eder.</p>
       <button class="btn" style="max-width:260px" onclick="openM()">PRO Kilidini Aç</button>
     </div>
     <div id="proOk" style="display:none">
-      <div class="grid">
-        <div><label>Adın</label><input id="pName" placeholder="Adın"></div>
-        <div><label>Burcun</label><select id="pZod"><option>Koç</option><option>Boğa</option><option>İkizler</option><option>Yengeç</option><option>Aslan</option><option>Başak</option><option>Terazi</option><option>Akrep</option><option>Yay</option><option>Oğlak</option><option>Kova</option><option>Balık</option></select></div>
-        <div><label>İlişki Durumu</label><select id="pRel"><option>Bekarım</option><option>Aklımda biri var / Flört</option><option>İlişkim var</option><option>Karmaşık / Yeni ayrıldım</option></select></div>
-        <div><label>En Büyük Odağın</label><select id="pFoc"><option>Aşk ve İlişkiler</option><option>Kariyer ve Para</option><option>Eğitim ve Sınavlar</option><option>İçsel Huzur</option></select></div>
+      <div class="chat-box" id="chatBox"></div>
+      <div class="chat-in" id="chatInputArea">
+        <input id="chatTxt" placeholder="Cevabını buraya yaz..." onkeydown="if(event.key==='Enter')sendAns()">
+        <button class="btn" onclick="sendAns()">Gönder</button>
       </div>
-      <label>Ruh Halin</label>
-      <select id="pMood" style="margin-bottom:10px"><option>Umutlu ama sabırsız</option><option>Kafası karışık</option><option>Yorgun ve bekleyişte</option><option>Kararlı ve güçlü</option></select>
-      <label>Aklındaki Soru / Niyet</label>
-      <textarea id="pQ" rows="2" placeholder="Örn: Aklımdaki kişi dönecek mi?"></textarea>
-      <div class="hint" id="pHint">3 kart seç (0 / 3)</div>
-      <div class="cards" id="pGrid"></div>
-      <button class="btn" onclick="runPro()">Kişiye Özel Analizi Oluştur</button>
-      <button class="btn2" onclick="init('pro')">Yeni Açılım</button>
+      <div id="proCardSection" style="display:none">
+        <div class="hint" id="pHint">Son adım: Niyetine odaklanıp 3 kart seç (0 / 3)</div>
+        <div class="cards" id="pGrid"></div>
+        <button class="btn" onclick="runPro()">Kapsamlı Kahin Raporunu Oluştur</button>
+      </div>
       <div class="res" id="pRes"></div>
+      <button class="btn2" onclick="startBot()">Robotu Baştan Başlat</button>
     </div>
   </section>
 </main>
 <div class="modal-bg" id="mBg">
   <div class="modal">
     <button class="x" onclick="closeM()">&times;</button>
-    <h3 style="color:var(--gold2);text-align:center">👑 PRO Aktivasyon</h3>
+    <h3 style="color:var(--gold2);text-align:center">👑 PRO Kahin Robot</h3>
     <a class="tg" href="https://t.me/cekakocluk" target="_blank">✈️ Kod Almak İçin Telegram (@cekakocluk)</a>
     <label>Aktivasyon Kodu</label>
     <input id="cIn" placeholder="Örn: AURA-7492">
@@ -109,17 +113,28 @@ input,select,textarea{width:100%;background:#0b0616;border:1px solid var(--bd);c
 <script>
 const CODES=["AURA-7492","KADER-3815","YILDIZ-9024","AYNA-5631","RUH-1948","GIZEM-8273","TAROT-4169","ENERJI-6502","SIFRE-2837","DENEME-2027"];
 const DECK=[
- {n:"Büyücü",s:"🪄",f:"İçindeki potansiyel harekete geçmek üzere.",p:"Elindeki güç düşündüğünden büyük. İlk adımı atmak için dışarıdan işaret beklemene gerek yok."},
- {n:"Kader Çarkı",s:"☸️",f:"Dengeler yakında senin lehine dönecek.",p:"Beklediğin kırılma noktası çok yakın. Ani bir haber ya da fırsat her şeyi değiştirebilir."},
- {n:"Aşıklar",s:"💞",f:"Kalbin ve mantığın arasında bir seçim kapıda.",p:"Duygusal kararlarda netlik belirleyici olacak. Ne istediğini bildiğinde enerji de uyum sağlayacak."},
- {n:"Güneş",s:"☀️",f:"Belirsizlik dağılıyor, aydınlanma yakın.",p:"Kafanı kurcalayan konuda netlik ve büyük rahatlama geliyor. Sonuç yüzünü güldürecek."},
- {n:"Ay",s:"🌙",f:"Sezgilerin güçlü, acele karar verme.",p:"Cevapsız sorular olabilir. Fevri davranmak yerine olayların arkasını gözlemle."},
- {n:"Yıldız",s:"⭐",f:"Umut ettiğin yenilenme süreci başladı.",p:"Yorulduğun konuda taze bir umut doğuyor. Sabırla beklediğin şey zamanla hayatına girecek."}
+ {n:"Büyücü",s:"🪄",f1:"Yakın zamanda eline geçecek bir bilgi veya küçük bir fırsat dengeleri değiştirecek.",f2:"Önümüzdeki 1-2 ay içinde kendi hamleni yaptığın an beklediğin kapı açılıyor; dışarıdan beklediğin kişi veya haber gecikebilir ama kontrol sende.",f3:"3. ayın sonunda yeni bir düzen ve eskisinden çok daha güçlü bir başlangıç görünüyor."},
+ {n:"Kader Çarkı",s:"☸️",f1:"Beklemediğin bir anda eski bir konu veya tanıdık bir isim tekrar gündemine düşecek.",f2:"Önümüzdeki haftalarda şans ani bir yön değişikliğiyle senden yana dönecek; planlamadığın bir teklif ya da mesaj kapını çalabilir.",f3:"Uzun süredir takılı kalan bir süreç tamamen çözülüp hayatında yeni bir sayfa açılıyor."},
+ {n:"Aşıklar",s:"💞",f1:"Kalbinle mantığın arasında net bir seçim yapman gereken bir konuşma yaklaşıyor.",f2:"1-2 ay içinde ikili ilişkilerde ya da önemli bir ortaklıkta gizlenen duygular açığa çıkacak ve maskeler düşecek.",f3:"Doğru seçimi yaptığında önündeki dönemde huzurlu, karşılıklı ve sağlam bir bağ kuruluyor."},
+ {n:"Güneş",s:"☀️",f1:"Üzerindeki ağır enerji ve karamsarlık önümüzdeki günlerde yavaş yavaş dağılıyor.",f2:"Kafanı kurcalayan, cevabını alamadığın bir konuda sürpriz bir netleşme ve yüzünü güldürecek bir haber görünüyor.",f3:"Emek verdiğin bir konuda görünür bir başarı, rahatlama ve maddi/manevi ferahlama seni bekliyor."},
+ {n:"Ay",s:"🌙",f1:"Sezgilerin çok açık; önümüzdeki günlerde rüyalarında veya küçük tesadüflerde bir uyarı alabilirsin.",f2:"Her duyduğuna hemen güvenmemen gereken bir dönem. Arkandan konuşulan veya saklanan bir detay 1-2 ay içinde kendiliğinden ortaya çıkacak.",f3:"Gerçeği gördüğünde doğru insanları yanında tutup sana iyi gelmeyenleri hayatından çıkaracaksın."},
+ {n:"Yıldız",s:"⭐",f1:"Yorulduğun bir konunun ardından nihayet nefes alacağın sakin bir haber geliyor.",f2:"İlerleyen haftalarda 'artık olmaz' dediğin bir dileğin yeniden canlanmaya başlayacak; umutsuzluğa kapılma.",f3:"3. ay civarında beklediğin o temiz sayfa ve içsel iyileşme somut şekilde hayatına giriyor."}
 ];
-let S={pro:localStorage.getItem("kp")==="1",fD:[],pD:[],fS:[],pS:[]};
+const QS=[
+ "Merhaba! Ben PRO Kahin Robot. Sana özel en net gelecek tahminini çıkarmak için birkaç soru soracağım. Öncelikle adın nedir?",
+ "Güzel! Burcun nedir?",
+ "Şu anki ilişki durumun nasıl? (Bekar, platonik, ilişkisi var, karmaşık veya yeni ayrıldı)",
+ "Aklında özellikle merak ettiğin bir kişi veya konu var mı? Varsa kısaca anlat.",
+ "Hayatında şu an en büyük odak noktan ne? (Aşk, para/kariyer, eğitim/sınav veya içsel huzur)",
+ "Maddi durumun ve iş/kariyer/okul hayatında seni en çok yoran şey ne?",
+ "Şu an kendini ruhsal olarak nasıl hissediyorsun?",
+ "Son olarak: Önümüzdeki 3 ay içinde kesinlikle öğrenmek istediğin en büyük soru nedir?"
+];
+let S={pro:localStorage.getItem("kp")==="1",fD:[],pD:[],fS:[],pS:[],step:0,ans:[]};
 function ui(){
-  document.getElementById("hPro").textContent=S.pro?"✓ PRO AKTİF":"👑 PRO'ya Geç";
-  document.getElementById("hPro").className=S.pro?"sbtn pro":"sbtn";
+  const b=document.getElementById("hPro");
+  b.textContent=S.pro?"✓ PRO AKTİF":"👑 PRO'ya Geç";
+  b.className=S.pro?"sbtn pro":"sbtn";
   document.getElementById("proLock").style.display=S.pro?"none":"block";
   document.getElementById("proOk").style.display=S.pro?"block":"none";
 }
@@ -128,35 +143,27 @@ function tab(t){
   document.getElementById("tPro").classList.toggle("active",t==="pro");
   document.getElementById("pFree").classList.toggle("active",t==="free");
   document.getElementById("pPro").classList.toggle("active",t==="pro");
+  if(t==="pro"&&S.pro&&S.step===0&&document.getElementById("chatBox").innerHTML==="")startBot();
 }
 function openM(){document.getElementById("cErr").textContent="";document.getElementById("mBg").classList.add("open")}
 function closeM(){document.getElementById("mBg").classList.remove("open")}
 function checkC(){
   const v=document.getElementById("cIn").value.trim().toUpperCase();
-  if(CODES.includes(v)){S.pro=true;localStorage.setItem("kp","1");ui();closeM();tab("pro")}
+  if(CODES.includes(v)){S.pro=true;localStorage.setItem("kp","1");ui();closeM();tab("pro");startBot()}
   else document.getElementById("cErr").textContent="Geçersiz kod. Telegram: @cekakocluk";
 }
-function init(m){
-  const g=document.getElementById(m==="free"?"fGrid":"pGrid");
-  const d=[...DECK].sort(()=>Math.random()-.5);
-  if(m==="free"){S.fD=d;S.fS=[];document.getElementById("fHint").textContent="3 kart seç (0 / 3)";document.getElementById("fRes").style.display="none"}
-  else{S.pD=d;S.pS=[];document.getElementById("pHint").textContent="3 kart seç (0 / 3)";document.getElementById("pRes").style.display="none"}
+function initFree(){
+  const g=document.getElementById("fGrid");
+  S.fD=[...DECK].sort(()=>Math.random()-.5);S.fS=[];
+  document.getElementById("fHint").textContent="3 kart seç (0 / 3)";
+  document.getElementById("fRes").style.display="none";
   g.innerHTML="";
-  d.forEach((c,i)=>{
+  S.fD.forEach((c,i)=>{
     const e=document.createElement("div");e.className="card";
     e.innerHTML=`<div class="sym">✧</div><div class="nm">TAROT</div>`;
-    e.onclick=()=>pick(m,i,e,c);
+    e.onclick=()=>{if(S.fS.includes(i)||S.fS.length>=3)return;S.fS.push(i);const L=["1-2 Hafta","1-2 Ay","3. Ay Sonu"];e.classList.add("open");e.innerHTML=`<div class="sym">${c.s}</div><div class="nm">${c.n}</div><div class="pos">${L[S.fS.length-1]}</div>`;document.getElementById("fHint").textContent=`3 kart seç (${S.fS.length} / 3)`};
     g.appendChild(e);
   });
-}
-function pick(m,i,e,c){
-  const a=m==="free"?S.fS:S.pS;
-  if(a.includes(i)||a.length>=3)return;
-  a.push(i);
-  const L=m==="free"?["Geçmiş","Şimdi","Gelecek"]:["Kök","Engel","Sonuç"];
-  e.classList.add("open");
-  e.innerHTML=`<div class="sym">${c.s}</div><div class="nm">${c.n}</div><div class="pos">${L[a.length-1]}</div>`;
-  document.getElementById(m==="free"?"fHint":"pHint").textContent=`3 kart seç (${a.length} / 3)`;
 }
 function runFree(){
   if(S.fS.length<3)return alert("Önce 3 kart seç.");
@@ -164,23 +171,69 @@ function runFree(){
   const z=document.getElementById("fZod").value;
   const [c1,c2,c3]=S.fS.map(i=>S.fD[i]);
   const r=document.getElementById("fRes");
-  r.innerHTML=`<h3>${n} (${z}) - Kısa Özet</h3><p><b>Geçmiş (${c1.n}):</b> ${c1.f}</p><p><b>Şimdi (${c2.n}):</b> ${c2.f}</p><p><b>Gelecek (${c3.n}):</b> ${c3.f}</p><div class="upsell"><p><b>🔒 Detaylı ve birebir analiz için PRO'ya geç!</b></p><button class="btn" onclick="openM()">PRO Kilidini Aç (@cekakocluk)</button></div>`;
+  r.innerHTML=`<h3>🔮 ${n} (${z}) İçin İleriye Dönük Öngörü</h3>
+  <h4>Yakın Zaman (1–2 Hafta) — ${c1.n}</h4><p>${c1.f1}</p>
+  <h4>Orta Vade (1–2 Ay) — ${c2.n}</h4><p>${c2.f2}</p>
+  <h4>Büyük Kırılma (3. Ay Sonu) — ${c3.n}</h4><p>${c3.f3}</p>
+  <div class="upsell"><p><b>🤖 Bu sadece genel enerjin!</b><br>Aklındaki kişinin ne düşündüğünü, tam olarak ne zaman adım atacağını, para/kariyer dönüm noktalarını ve sana özel tüm cevapları <b>PRO Kahin Robot</b> ile öğren.</p><button class="btn" onclick="openM()">PRO Kahin Robotu Aç (@cekakocluk)</button></div>`;
   r.style.display="block";
+}
+function addMsg(txt,cls){
+  const b=document.getElementById("chatBox");
+  const d=document.createElement("div");d.className="msg "+cls;d.textContent=txt;
+  b.appendChild(d);b.scrollTop=b.scrollHeight;
+}
+function startBot(){
+  S.step=0;S.ans=[];
+  document.getElementById("chatBox").innerHTML="";
+  document.getElementById("chatInputArea").style.display="flex";
+  document.getElementById("proCardSection").style.display="none";
+  document.getElementById("pRes").style.display="none";
+  addMsg(QS[0],"bot");
+}
+function sendAns(){
+  const inp=document.getElementById("chatTxt");
+  const val=inp.value.trim();if(!val)return;
+  addMsg(val,"usr");S.ans.push(val);inp.value="";S.step++;
+  if(S.step<QS.length){setTimeout(()=>addMsg(QS[S.step],"bot"),300)}
+  else{
+    addMsg("Tüm cevaplarını hafızama aldım. Şimdi son adım olarak aklındaki niyete odaklan ve aşağıdan 3 Tarot kartı seç.","bot");
+    document.getElementById("chatInputArea").style.display="none";
+    document.getElementById("proCardSection").style.display="block";
+    initProCards();
+  }
+}
+function initProCards(){
+  const g=document.getElementById("pGrid");
+  S.pD=[...DECK].sort(()=>Math.random()-.5);S.pS=[];
+  document.getElementById("pHint").textContent="3 kart seç (0 / 3)";
+  g.innerHTML="";
+  S.pD.forEach((c,i)=>{
+    const e=document.createElement("div");e.className="card";
+    e.innerHTML=`<div class="sym">✧</div><div class="nm">TAROT</div>`;
+    e.onclick=()=>{if(S.pS.includes(i)||S.pS.length>=3)return;S.pS.push(i);const L=["Kök & Niyet","Yaklaşan Olay","Nihai Sonuç"];e.classList.add("open");e.innerHTML=`<div class="sym">${c.s}</div><div class="nm">${c.n}</div><div class="pos">${L[S.pS.length-1]}</div>`;document.getElementById("pHint").textContent=`3 kart seç (${S.pS.length} / 3)`};
+    g.appendChild(e);
+  });
 }
 function runPro(){
-  if(S.pS.length<3)return alert("Önce 3 kart seç.");
-  const n=document.getElementById("pName").value.trim()||"Danışanım";
-  const z=document.getElementById("pZod").value;
-  const rel=document.getElementById("pRel").value;
-  const foc=document.getElementById("pFoc").value;
-  const mood=document.getElementById("pMood").value;
-  const q=document.getElementById("pQ").value.trim();
+  if(S.pS.length<3)return alert("Lütfen önce 3 kart seç.");
+  const [name,zod,rel,person,focus,work,mood,mainQ]=S.ans;
   const [c1,c2,c3]=S.pS.map(i=>S.pD[i]);
   const r=document.getElementById("pRes");
-  r.innerHTML=`<h3>👑 ${n} (${z}) - PRO Analiz</h3><h4>Enerji Yansıman</h4><p>${mood} hissetmen doğal. ${rel} durumunda olman ve ${foc} odağın seni ${c1.n} enerjisine çekiyor. ${c1.p}</p><h4>Soruna Kartların Cevabı</h4><p>${q?`<i>"${q}"</i> soruna: `:""}<b>${c2.n}</b> — ${c2.p}</p><h4>Önümüzdeki 30–90 Gün</h4><p><b>${c3.n}</b>: ${c3.p} İlk işaretler 30 gün içinde, netleşme 60–90 günde gelecek.</p>`;
+  r.innerHTML=`<h3>🤖 ${name} (${zod}) — Kapsamlı Kahin Raporu</h3>
+  <h4>1. Mevcut Enerjin ve İç Dünyan</h4>
+  <p>Şu an <b>${mood}</b> bir ruh halinde olman tesadüf değil. İlişkide <b>${rel}</b> konumundayken ve <b>${focus}</b> alanına odaklanmışken ruhsal kök kartın <b>${c1.n}</b> şunu söylüyor: ${c1.f1}</p>
+  <h4>2. Aklındaki Kişi ve Konu (${person})</h4>
+  <p>Bahsettiğin <i>"${person}"</i> meselesinde kartların enerjisi çok net: Önümüzdeki <b>1–2 hafta</b> içinde sessizliğin bozulması, bir haber veya dolaylı bir işaret görünüyor. ${c2.n} kartı bu süreçte acele karar vermemen gerektiğini vurguluyor: ${c2.f2}</p>
+  <h4>3. İş, Kariyer ve Maddi Akış</h4>
+  <p>Seni yoran <i>"${work}"</i> konusunda önümüzdeki <b>4–6 hafta</b> içinde bir rahatlama ve alternatif bir çözüm yolu açılacak. ${c1.n} ve ${c3.n} birleşimi özellikle emek verdiğin alanda görünür bir sonuç alacağını gösteriyor.</p>
+  <h4>4. En Büyük Soruna Kahin Cevabı</h4>
+  <p><i>"${mainQ}"</i> soruna nihai sonuç kartın <b>${c3.n}</b> yanıt veriyor: ${c3.f3} İlk somut işaretler önümüzdeki <b>20–30 gün</b> içinde, büyük netleşme ise <b>60–90 gün</b> arasında gerçekleşecek.</p>
+  <h4>5. Evrenin Sana Özel Taktiksel Tavsiyesi</h4>
+  <p>Önümüzdeki 30 gün boyunca net olmayan sözlere değil, karşı tarafın ve olayların somut adımlarına odaklan. Enerjini koruduğunda <b>${c1.n} → ${c2.n} → ${c3.n}</b> döngüsü tamamen senin lehine çalışacak.</p>`;
   r.style.display="block";
 }
-ui();init("free");init("pro");
+ui();initFree();
 </script>
 </body>
 </html>
